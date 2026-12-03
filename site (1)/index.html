@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi-Fang (Eleanora) Wang | Analytics Portfolio</title>
+<meta name="description" content="Analytics projects by Chi-Fang (Eleanora) Wang: supply chain risk, customer analytics, and assortment optimization.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{padding:76px 0 50px}
+h1{font-size:clamp(34px,6.4vw,62px);line-height:1.05;margin:0 0 18px;font-weight:700;letter-spacing:-.025em;max-width:860px}
+h1 mark{background:linear-gradient(transparent 60%,var(--gold) 60%);color:inherit;padding:0 2px}
+.lead{font-size:18px;color:var(--soft);max-width:660px;margin:0 0 28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:12px;padding:16px}
+.stat b{display:block;font-family:"Space Grotesk";font-size:23px;color:var(--berk);line-height:1.15}
+.stat span{font-size:13px;color:var(--soft)}
+.list{display:grid;gap:16px}
+.proj{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.proj summary{list-style:none;cursor:pointer;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.proj summary::-webkit-details-marker{display:none}
+.proj h3{font-size:20px;margin:0 0 4px;line-height:1.25}
+.meta{font-size:13px;color:var(--soft)}
+.q{font-size:15px;margin:10px 0 0;color:var(--ink)}
+.q b{color:var(--sky)}
+.tog{width:34px;height:34px;border-radius:50%;background:var(--sky-l);color:var(--berk);display:flex;align-items:center;justify-content:center;font-family:"Space Grotesk";font-size:20px;transition:transform .25s}
+.proj[open] .tog{transform:rotate(45deg);background:var(--gold)}
+.body{padding:0 22px 22px;border-top:1px dashed var(--line)}
+.blk{margin-top:16px}
+.blk h4{margin:0 0 6px;font-family:"JetBrains Mono";font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);font-weight:500}
+.blk ul{margin:0;padding-left:20px;font-size:15px}.blk li{margin:5px 0}
+.blk li b{color:var(--berk)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.lk{font-family:"JetBrains Mono";font-size:12.5px;text-decoration:none;color:var(--berk);border:1px solid var(--berk);padding:7px 12px;border-radius:8px}
+.lk:hover{background:var(--berk);color:#fff}
+.lk.todo{color:var(--soft);border:1px dashed var(--line)}
+.lk.todo:hover{background:none;color:var(--soft)}
+.next{font-size:13px;color:var(--soft);margin-top:14px}.next b{color:var(--berk);font-weight:500}
+.band{background:var(--berk);border-radius:24px;padding:52px 30px;margin:0 -10px}
+.band h2{color:#fff}.band .sec-k{color:var(--gold)}.band .sec-lead{color:#bfd6ea}
+.band .proj{border-color:transparent}
+@media(max-width:620px){.band{padding:38px 16px;margin:0 -8px}}
+.from{font-family:"JetBrains Mono";font-size:12px;color:var(--soft);margin-top:4px}
+.from b{color:var(--sky);font-weight:500}
+.status{font-family:"JetBrains Mono";font-size:11px;background:var(--gold);color:var(--berk);padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:3px}
+.viz{background:var(--bg);border-radius:12px;padding:14px;margin-top:16px}
+.viz h5{margin:0 0 2px;font-family:"Space Grotesk";font-size:15px;color:var(--berk)}
+.viz .cap{font-size:12.5px;color:var(--soft);margin:0 0 10px}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.vgrid{grid-template-columns:1fr}}
+.cmp{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 10px;font-size:13.5px;align-items:start}
+.cmp .h{font-family:"JetBrains Mono";font-size:11px;color:var(--soft);text-transform:uppercase}
+.cmp .k{color:var(--soft);font-size:12.5px}
+.cmp .v1{background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.cmp .v2{background:var(--sky-l);border-radius:6px;padding:5px 8px}
+.ind{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.ind{grid-template-columns:1fr}}
+.icard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.icard h3{font-size:18px;margin:0 0 8px}
+.icard ul{margin:0;padding-left:18px;font-size:14px}.icard li{margin:5px 0}
+.co{font-family:"JetBrains Mono";font-size:12px;color:var(--sky);margin-bottom:6px}
+.contact{text-align:center;padding:30px 0 60px}
+.contact .name{font-family:"Space Grotesk";font-size:28px;font-weight:700;color:var(--berk);margin-bottom:4px}
+.contact p{color:var(--soft);margin:0 0 22px}
+</style>
+</head>
+<body>
+<nav><div class="in">
+<a class="logo" href="#top">Eleanora <span>Wang</span></a>
+<div class="links"><a href="#academic">Academic</a><a href="#built">Built by me</a><a class="hide" href="#industry">Industry</a><a href="certificates.html">Certificates</a><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+</div></nav>
+
+<div class="wrap" id="top">
+<header class="hero">
+<h1>Finding what <mark>actually drives</mark> a business decision.</h1>
+<p class="lead">I'm Chi-Fang (Eleanora) Wang, an Industrial Management graduate from NTUST who grew up in Hsinchu, Taiwan's semiconductor hub. I use statistics, decision models, and optimization to move from supply chain risk to customer choice to "what should we offer?"</p>
+<div class="cta"><a class="btn f" href="#academic">See the projects</a><a class="btn" href="resume.pdf" target="_blank" rel="noopener">Open resume</a><a class="btn g" href="certificates.html">Certificates</a></div>
+<div class="stats">
+<div class="stat"><b>3.90/4.30</b><span>GPA, Industrial Management</span></div>
+<div class="stat"><b>ISQM 2025</b><span>Co-authored conference paper</span></div>
+<div class="stat"><b>TW · DE · US</b><span>Studied in three countries</span></div>
+<div class="stat"><b>NT$850K+</b><span>Exhibition budget led at SEMICON Taiwan</span></div>
+</div>
+</header>
+
+<section id="academic">
+<div class="sec-k reveal">Academic work</div>
+<h2 class="reveal">Capstone and course projects</h2>
+<p class="sec-lead reveal">Team projects from NTUST and RWTH Aachen. Tap a project to see the details.</p>
+<div class="list">
+
+<details class="proj reveal">
+<summary><div>
+<h3>Supply chain risk in the copper wire industry</h3>
+<div class="meta">NTUST capstone · 2024 – 2025 · team of 4 · co-authored ISQM 2025 conference paper</div>
+<p class="q"><b>Question:</b> Under copper price volatility and the Red Sea shipping disruptions, which risks should a wire and cable manufacturer tackle first?</p>
+</div><span class="tog">+</span></summary>
+<div class="body">
+<div class="blk"><h4>My role</h4><ul>
+<li>Led expert interviews and site visits at the case company.</li>
+<li>Built the Value Stream Map and SIPOC diagram for supplier, procurement, and inventory processes.</li></ul></div>
+<div class="blk"><h4>Approach</h4><ul>
+<li>DMAIC framework with a <b>31-factor risk framework across 8 dimensions</b>.</li>
+<li><b>Fuzzy Delphi</b>: turned expert judgments into triangular fuzzy numbers and screened 31 risks down to 25.</li>
+<li><b>Fuzzy DEMATEL</b>: mapped cause and effect between risks (prominence D+R, net influence D−R).</li>
+<li><b>DANP</b>: weighted and ranked the risks, then focused on the top 5.</li>
+<li>Follow-up manager interviews, fishbone diagrams, SWOT, and <b>TRIZ</b> to turn findings into strategies and KPIs.</li></ul></div>
+<div class="blk"><h4>Key findings</h4><ul>
+<li>Top 5 risks: late supplier delivery, insufficient supplier quantity, poor planning, low production efficiency, and inaccurate safety stock forecasting.</li>
+<li>The #1 risk (late supplier delivery) had high prominence (<b>D+R 5.284</b>) but was a net <em>effect</em> (<b>D−R −0.230</b>).</li>
+<li>War, unrest, or disasters at suppliers ranked only 22nd, yet had the strongest net influence (<b>+0.365</b>).</li>
+<li>Applied TRIZ Principle 28 to propose a Material Sharing Pool and a Supply Chain Control Tower.</li></ul></div>
+<div class="blk"><h4>Takeaway</h4><ul>
+<li>Risk priority and net influence are not the same thing: the most urgent risk is not always the one driving the others.</li>
+<li>A more complex model is not automatically a better answer; the goal is a recommendation managers can act on.</li></ul></div>
+<div class="tags" style="margin-top:16px"><span class="tag">Fuzzy Delphi</span><span class="tag">Fuzzy DEMATEL</span><span class="tag">DANP</span><span class="tag">TRIZ</span><span class="tag">DMAIC</span><span class="tag">VSM</span><span class="tag">SIPOC</span></div>
+<div class="links"><a class="lk" href="copper-paper.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a></div>
+<div class="next">Next → <b>what drives customer decisions</b></div>
+</div>
+</details>
+
+<details class="proj reveal">
+<summary><div>
+<h3>Food delivery analytics: Uber One strategy</h3>
+<div class="meta">NTUST Business Analytics · Feb – Jun 2025 · team project · project lead</div>
+<p class="q"><b>Question:</b> In Taiwan's promotion-driven delivery market, who are Uber's customers and how should it retain them?</p>
+</div><span class="tog">+</span></summary>
+<div class="body">
+<div class="blk"><h4>My role</h4><ul>
+<li>Proposed the topic and led problem formulation, survey design, data processing, and interpretation.</li></ul></div>
+<div class="blk"><h4>Approach</h4><ul>
+<li>Survey on monthly order frequency and importance ratings of service attributes (fees, promotions, restaurant variety…).</li>
+<li><b>Regression</b> in R to link behavior and preferences.</li>
+<li><b>PCA + HCPC</b> clustering to segment customers.</li></ul></div>
+<div class="blk"><h4>Key findings</h4><ul>
+<li>Three segments: <b>price-oriented</b> (largest), <b>quality-oriented</b>, and <b>low-involvement</b>.</li>
+<li>Recommended limited-time promotions and membership rewards for price-oriented users, and lighter, more flexible plans for low-involvement users.</li></ul></div>
+<div class="blk"><h4>Looking back</h4><ul>
+<li>The results mostly confirmed what we already believed: price wins.</li>
+<li>We measured importance but never how each platform performed, so the data could not show where Uber should improve. That question became my own project →</li></ul></div>
+<div class="tags" style="margin-top:16px"><span class="tag">R</span><span class="tag">Regression</span><span class="tag">PCA</span><span class="tag">HCPC</span></div>
+<div class="next">Next → <b>turning customer choice into an optimal decision</b></div>
+</div>
+</details>
+
+<details class="proj reveal">
+<summary><div>
+<h3>Assortment optimization under discrete-continuous choice</h3>
+<div class="meta">RWTH Aachen Business Analytics · Apr – Jul 2026 · team project</div>
+<p class="q"><b>Question:</b> When customers choose both <em>which</em> product and <em>how much</em>, which products should a firm offer?</p>
+</div><span class="tog">+</span></summary>
+<div class="body">
+<div class="blk"><h4>Approach</h4><ul>
+<li>Customer choice modeled with a <b>multinomial logit (MNL)</b> model; purchase quantity linked to choice through a <b>selectivity correction term</b>.</li>
+<li>Compared the baseline correction with <b>four alternatives</b> on domain validity, boundedness, and computational tractability.</li>
+<li>Formulated the problem as a <b>mixed-integer nonlinear program</b>, built in Python with GurobiPy.</li></ul></div>
+<div class="blk"><h4>Key findings</h4><ul>
+<li>On a 4-product toy instance (offer up to 3), Gurobi matched <b>exact enumeration</b>.</li>
+<li>Raising correction strength θ from 0 to 1 lifted expected revenue from <b>11.54 to 15.97</b> and changed the optimal assortment.</li>
+<li>Ignoring the correction term cost up to about <b>2.5%</b> of revenue as the interaction grew stronger.</li></ul></div>
+<div class="blk"><h4>Takeaway</h4><ul>
+<li>A model must be both technically valid and computationally practical before it can guide a decision.</li></ul></div>
+<div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">GurobiPy</span><span class="tag">MNL</span><span class="tag">MINLP</span><span class="tag y">toy instance</span></div>
+<div class="links"><a class="lk" href="rwth-paper.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a><a class="lk todo" href="#" data-todo>code (coming soon)</a></div>
+</div>
+</details>
+
+</div>
+</section>
+
+<section id="built" class="reveal">
+<div class="band">
+<div class="sec-k">Built by me</div>
+<h2>Self-initiated work</h2>
+<p class="sec-lead">Projects I started on my own, often by going back to a course project and asking what it got wrong.</p>
+<div class="list">
+
+<details class="proj">
+<summary><div>
+<h3>Uber Eats vs foodpanda, redesigned <span class="status">ongoing</span></h3>
+<div class="from">from <b>NTUST BA course project</b> · with guidance from Prof. Tseng</div>
+<p class="q"><b>Question:</b> How can Uber Eats keep customers without spending more on promotions?</p>
+</div><span class="tog">+</span></summary>
+<div class="body">
+<div class="viz">
+<h5>What changed from v1 to v2</h5>
+<p class="cap">Same market, a different question and different evidence.</p>
+<div class="cmp">
+<span></span><span class="h">v1 · course</span><span class="h">v2 · my redesign</span>
+<span class="k">Question</span><span class="v1">Who are Uber's customers?</span><span class="v2">How to retain them without more subsidies?</span>
+<span class="k">Scope</span><span class="v1">Uber Eats only</span><span class="v2">Uber Eats vs foodpanda</span>
+<span class="k">Measured</span><span class="v1">Importance</span><span class="v2">Importance, performance, satisfaction, switching</span>
+<span class="k">Methods</span><span class="v1">Regression, PCA, HCPC</span><span class="v2">IPA, regression + LMG, paired tests, bootstrap</span>
+<span class="k">Answer</span><span class="v1">Price wins</span><span class="v2">Where each platform wins and loses</span>
+</div></div>
+<div class="viz">
+<h5>Two results from the simulation</h5>
+<p class="cap">Workflow test on 150 synthetic records, not real market data.</p>
+<div class="vgrid">
+<div>
+<svg viewBox="0 0 300 150" width="100%" role="img" aria-label="Customer service ranks 8th in stated importance but top 3 in the satisfaction models">
+<text x="0" y="14" font-size="12" fill="#51647d" font-family="Inter">Customer service rank</text>
+<line x1="20" y1="40" x2="280" y2="40" stroke="#dbe6f2" stroke-width="6" stroke-linecap="round"/>
+<line x1="20" y1="100" x2="280" y2="100" stroke="#dbe6f2" stroke-width="6" stroke-linecap="round"/>
+<text x="20" y="62" font-size="11" fill="#51647d" font-family="Inter">#1</text><text x="268" y="62" font-size="11" fill="#51647d" font-family="Inter">#10</text>
+<circle cx="222" cy="40" r="9" fill="#fff" stroke="#003262" stroke-width="2"/>
+<text x="216" y="28" font-size="11" fill="#003262" font-family="Inter">#8</text>
+<text x="20" y="30" font-size="11.5" fill="#003262" font-family="Inter">Stated importance</text>
+<circle cx="78" cy="100" r="9" fill="#fdb515"/>
+<text x="65" y="88" font-size="11" fill="#003262" font-family="Inter">top 3</text>
+<text x="20" y="128" font-size="11.5" fill="#003262" font-family="Inter">Satisfaction model (both platforms)</text>
+</svg></div>
+<div>
+<svg viewBox="0 0 300 150" width="100%" role="img" aria-label="foodpanda rated 0.44 higher on promotions; Uber Eats rated 0.50 higher on delivery completeness">
+<text x="0" y="14" font-size="12" fill="#51647d" font-family="Inter">Rating gap (paired comparison)</text>
+<line x1="150" y1="28" x2="150" y2="130" stroke="#b9c9db" stroke-width="1"/>
+<text x="90" y="145" font-size="10.5" fill="#51647d" font-family="Inter">← foodpanda</text>
+<text x="156" y="145" font-size="10.5" fill="#51647d" font-family="Inter">Uber Eats →</text>
+<text x="0" y="58" font-size="11.5" fill="#003262" font-family="Inter">Promotions</text>
+<rect x="84" y="64" width="66" height="16" rx="3" fill="#3b9bd8"/>
+<text x="56" y="77" font-size="11" fill="#003262" font-family="Inter">0.44</text>
+<text x="0" y="104" font-size="11.5" fill="#003262" font-family="Inter">Delivery completeness</text>
+<rect x="150" y="110" width="75" height="16" rx="3" fill="#003262"/>
+<text x="230" y="123" font-size="11" fill="#003262" font-family="Inter">0.50</text>
+</svg></div>
+</div></div>
+<div class="blk"><h4>What I did</h4><ul>
+<li>Redesigned a cross-platform survey on <b>10 shared service attributes</b>, separating stated importance from perceived performance.</li>
+<li>Added overall satisfaction, membership, and switching questions, plus paired comparisons for people who use both apps.</li>
+<li>Ran <b>IPA</b> to prioritize improvements and <b>multiple regression with LMG</b> to measure each attribute's contribution to satisfaction.</li>
+<li>Checked reliability with <b>bootstrap resampling</b> and clustering robustness checks.</li></ul></div>
+<div class="blk"><h4>What I found (simulation)</h4><ul>
+<li>Price and customer service were among the top 3 drivers of satisfaction for both platforms.</li>
+<li>Overall satisfaction was similar (3.53 vs 3.50, p = 0.76), but each platform won on different attributes.</li>
+<li>The three-segment solution scored a silhouette of only 0.17, so the original three segments overlapped more than we thought.</li></ul></div>
+<div class="blk"><h4>Next</h4><ul>
+<li>Collect real responses and rebuild the analysis in Python.</li></ul></div>
+<div class="tags" style="margin-top:16px"><span class="tag">IPA</span><span class="tag">LMG</span><span class="tag">Bootstrap</span><span class="tag">Survey design</span><span class="tag y">synthetic data</span></div>
+</div>
+</details>
+
+<details class="proj">
+<summary><div>
+<h3>Assortment model, rebuilt <span class="status">ongoing</span></h3>
+<div class="from">from <b>RWTH course project</b></div>
+<p class="q"><b>Question:</b> How much does a misspecified choice model actually cost in decisions?</p>
+</div><span class="tog">+</span></summary>
+<div class="body">
+<div class="blk"><h4>What I'm doing</h4><ul>
+<li>Revisiting the course model after faculty feedback.</li>
+<li>Re-deriving the selection correction from an explicit joint error structure.</li>
+<li>Using <b>Monte Carlo simulation</b> and <b>exact enumeration</b> to measure decision loss from model misspecification.</li></ul></div>
+<div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">Monte Carlo</span><span class="tag">Gurobi</span></div>
+</div>
+</details>
+
+<details class="proj">
+<summary><div>
+<h3>Family business: fresh food retail <span class="status">ongoing</span></h3>
+<div class="from">from <b>my family's business</b></div>
+<p class="q"><b>Question:</b> Who buys, what do they want, and how do we reach more of them?</p>
+</div><span class="tog">+</span></summary>
+<div class="body">
+<div class="blk"><h4>What I did</h4><ul>
+<li>Designed a survey framework to understand customer preferences, purchasing behavior, and demand patterns.</li>
+<li>Refreshed the brand identity and built an e-commerce website.</li>
+<li>Digitized menus and ads and launched promotional campaigns.</li></ul></div>
+<div class="blk"><h4>Result</h4><ul>
+<li>Customer base grew about <b>20%</b>.</li></ul></div>
+<div class="tags" style="margin-top:16px"><span class="tag">Survey design</span><span class="tag">Segmentation</span><span class="tag">E-commerce</span></div>
+</div>
+</details>
+
+</div>
+</div>
+</section>
+
+<section id="industry">
+<div class="sec-k reveal">Industry</div>
+<h2 class="reveal">Where the questions come from</h2>
+<p class="sec-lead reveal">Three views of the semiconductor and industrial value chain.</p>
+<div class="ind">
+<div class="icard reveal"><div class="co">Hon-Tech · Dec 2025 – Feb 2026</div><h3>Sales Team Intern</h3>
+<ul><li>Roadmap and competitive analysis of CoWoS, EMIB, and Foveros to assess AI-driven shifts in testing demand.</li>
+<li>Formulated three product pathways to support expansion from final test to system-level test.</li></ul></div>
+<div class="icard reveal"><div class="co">Chyi-Ding Tech · Jul – Sep 2025</div><h3>Lead Curator, SEMICON Taiwan 2025</h3>
+<ul><li>Led a 36 m² booth with an NT$850K+ budget, coordinating R&amp;D, sales, and management; engaged 500+ attendees.</li>
+<li>Translated supply chain, energy, and ESG concepts into customer-facing narratives.</li></ul></div>
+<div class="icard reveal"><div class="co">RWTH Aachen · Apr – Aug 2026</div><h3>SMS Group Case Study</h3>
+<ul><li>Interviewed an innovation manager to diagnose early-stage screening bottlenecks.</li>
+<li>Designed a four-stage pre-pitch evaluation framework.</li></ul></div>
+</div>
+</section>
+
+<div class="contact" id="contact">
+<div class="name">Chi-Fang (Eleanora) Wang</div>
+<p>Hsinchu, Taiwan</p>
+<div class="cta" style="justify-content:center">
+<a class="btn f" href="https://www.linkedin.com/in/eleanora-wang/">LinkedIn</a>
+<a class="btn" href="#" data-todo>GitHub</a>
+<a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+<a class="btn g" href="certificates.html">Certificates</a>
+</div>
+</div>
+<footer>© 2026 Chi-Fang (Eleanora) Wang</footer>
+</div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-todo]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+</script>
+</body>
+</html>
