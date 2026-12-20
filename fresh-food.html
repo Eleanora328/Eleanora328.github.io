@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh seafood business case study | Chi-Fang (Eleanora) Wang</title>
+<meta name="description" content="Case study: turning a once-a-week, LINE-based fresh seafood shop into a branded website with a lightweight ERP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.head{padding:60px 0 24px}
+.head h1{font-size:clamp(30px,5vw,48px);margin:8px 0 12px;letter-spacing:-.02em;line-height:1.1}
+.head .sub{color:var(--soft);max-width:700px;margin:0 0 20px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{font-family:"JetBrains Mono";font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--soft)}
+.chip b{color:var(--berk);font-weight:500}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 0 10px}
+.toc a{color:var(--soft);text-decoration:none}.toc a:hover{color:var(--sky)}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:16px}
+.sec h2{font-size:24px;margin:2px 0 12px}
+.sec .n{font-family:"JetBrains Mono";font-size:12px;color:var(--sky)}
+.sec ul{margin:0;padding-left:20px}.sec li{margin:6px 0}
+.sec li b{color:var(--berk)}
+.sec p{margin:0 0 10px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+@media(max-width:760px){.flow{grid-template-columns:1fr 1fr}}
+.step{background:var(--bg);border-radius:12px;padding:12px;font-size:14px}
+.step b{display:block;font-family:"Space Grotesk";color:var(--berk);font-size:15px;margin-bottom:2px}
+.step .k{font-family:"JetBrains Mono";font-size:11px;color:var(--sky)}
+.arch{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px;margin:14px 0}
+@media(max-width:760px){.arch{grid-template-columns:1fr}.arch .ar{transform:rotate(90deg);justify-self:center}}
+.box{border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:12px;padding:12px;font-size:14px;background:var(--bg)}
+.box b{display:block;font-family:"Space Grotesk";color:var(--berk)}
+.ar{color:var(--sky);font-size:22px;text-align:center}
+.ins{display:grid;gap:12px}
+.in{border-left:4px solid var(--gold);background:var(--bg);border-radius:0 12px 12px 0;padding:12px 16px}
+.in h3{font-size:17px;margin:0 0 4px}
+.in p{margin:0;font-size:15px}
+.in .so{font-size:14px;color:var(--soft);margin-top:6px}
+.in .so b{color:var(--berk)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.two h4{margin:0 0 6px;font-family:"JetBrains Mono";font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);font-weight:500}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.dl a{font-family:"JetBrains Mono";font-size:12.5px;text-decoration:none;color:var(--berk);border:1px solid var(--berk);padding:7px 12px;border-radius:8px}
+.dl a:hover{background:var(--berk);color:#fff}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+</style>
+</head>
+<body>
+<nav><div class="in">
+<a class="logo" href="index.html">Eleanora <span>Wang</span></a>
+<div class="links"><a href="index.html#built">Projects</a><a href="certificates.html">Certificates</a></div>
+</div></nav>
+
+<div class="wrap">
+<header class="head">
+<div class="sec-k">Built by me · case study</div>
+<h1>A fresh seafood business: from LINE "+1" to a branded website and lightweight ERP</h1>
+<p class="sub">A small business that sells fish shipped directly from Penghu, open only on Thursdays and run through LINE groups. I rebuilt how the shop presents itself and how it takes orders, without losing the private, word-of-mouth feel that its customers value.</p>
+<div class="chips">
+<span class="chip"><b>Role</b> · sole builder</span>
+<span class="chip"><b>Period</b> · Nov 2026 – present</span>
+<span class="chip"><b>Stack</b> · static website · cloud database</span>
+<span class="chip"><b>Status</b> · in rollout</span>
+</div>
+<div class="toc"><a href="#problem">Business problem</a><a href="#role">My role</a><a href="#method">Methodology</a><a href="#impl">Implementation</a><a href="#insights">Key findings</a><a href="#impl2">Implications</a><a href="#limits">Limitations</a><a href="#deliver">Deliverables</a></div>
+</header>
+
+<section class="sec" id="problem" style="padding-top:24px">
+<div class="n">01</div><h2>Business problem</h2>
+<p>The shop works on a weekly cycle: the owner goes fishing, posts the catch in LINE, customers reply "+1", orders close Tuesday at 4 pm, and pickup is Thursday from 4 to 9 pm.</p>
+<ul>
+<li><b>Orders were scattered</b> across 7 LINE groups and 2 store locations, then rebuilt by hand into a new spreadsheet every Tuesday, because the columns change with each week's catch.</li>
+<li><b>New members saw nothing</b>: anyone joining a LINE group could not see earlier catch posts, so there was no standing menu to browse.</li>
+<li><b>The shop looked unmanaged</b>: four trading days a month, no website and no consistent brand, even though it sits in an affluent school district.</li>
+<li><b>Growth was capped</b> by how much one person could coordinate in LINE each week.</li>
+</ul>
+</section>
+
+<section class="sec" id="role">
+<div class="n">02</div><h2>My role</h2>
+<ul>
+<li>Took on the shop's brand and e-commerce upgrade on my own initiative; the owners had not planned to expand online.</li>
+<li>Designed the customer survey, the brand direction (deep navy, calligraphic type, quiet and premium), and the information on the website.</li>
+<li>Designed the order data model and the workflow, then built the website and admin system with AI-assisted coding, and deployed them myself.</li>
+<li>Checked each business decision, such as a standing menu or what to show publicly, with the shop owner before building it.</li>
+</ul>
+</section>
+
+<section class="sec" id="method">
+<div class="n">03</div><h2>Methodology</h2>
+<p>I treated it as a process redesign first and a website second.</p>
+<div class="flow">
+<div class="step"><span class="k">1 · observe</span><b>Map the weekly cycle</b>catch post → +1 → Tuesday sheet → Thursday pickup</div>
+<div class="step"><span class="k">2 · listen</span><b>Customer survey</b>preferences, purchase habits, channel use</div>
+<div class="step"><span class="k">3 · structure</span><b>Data model</b>items, weekly menus, customers, orders, groups</div>
+<div class="step"><span class="k">4 · build</span><b>Site + ERP</b>one order pipeline for web and LINE</div>
+</div>
+<ul>
+<li>Separated what changes weekly (the catch) from what stays (prepared goods such as fish paste, seaweed, cuttlefish balls, and sausages), so the menu could be partly standing.</li>
+<li>Defined each weekly menu as data rather than as new spreadsheet columns, so a changing catch no longer breaks the order sheet.</li>
+<li>Kept the steps that already worked, such as pickup on Thursday and the paper sign-off, instead of digitizing everything.</li>
+</ul>
+</section>
+
+<section class="sec" id="impl">
+<div class="n">04</div><h2>Implementation</h2>
+<div class="arch">
+<div class="box"><b>Customer website</b>Catch &amp; standing menu, pre-order form, order lookup</div>
+<div class="ar">→</div>
+<div class="box"><b>Database</b>Items, weekly menus, customers, orders</div>
+<div class="ar">←</div>
+<div class="box"><b>Admin (ERP)</b>Weekly menu, LINE +1 entry, settlement, Excel export</div>
+</div>
+<ul>
+<li><b>Front end</b>: a static website, so hosting is free and updates are a file upload.</li>
+<li><b>Order merge</b>: web orders and LINE "+1" orders entered by staff land in the same list, so Tuesday settlement is one list instead of seven.</li>
+<li><b>Color coding</b> by LINE group and store, so pickup can be sorted at a glance.</li>
+<li><b>Export</b> to Excel for the printed pickup sheet that customers sign on site.</li>
+<li><b>Holiday pre-orders</b> run as a separate, seasonal order flow.</li>
+</ul>
+</section>
+
+<section class="sec" id="insights">
+<div class="n">05</div><h2>Key findings</h2>
+<div class="ins">
+<div class="in"><h3>The bottleneck was coordination, not demand.</h3>
+<p>Customers were already ordering; the limit was how many LINE threads one person could reconcile by Tuesday afternoon.</p>
+<div class="so"><b>So:</b> the first priority was one order table, before any marketing.</div></div>
+<div class="in"><h3>Transparency has a cost for a small seller.</h3>
+<p>Posting each week's catch and prices on a public website would let competitors copy them.</p>
+<div class="so"><b>So:</b> the site is moving to a members-only menu, where weekly items and prices are visible only to LINE group members, while the brand story stays public.</div></div>
+<div class="in"><h3>A standing menu stabilizes a variable supply.</h3>
+<p>The catch changes every week, but prepared goods do not. Putting them on a permanent menu gives new members something to order right away.</p>
+<div class="so"><b>So:</b> standing items became a fixed section of the site, separate from the weekly catch.</div></div>
+<div class="in"><h3>Not every step should be digitized.</h3>
+<p>A printed sign-off sheet is faster at a busy Thursday pickup than a screen, and customers already trust it.</p>
+<div class="so"><b>So:</b> the system exports to Excel, and pickup stays on paper.</div></div>
+<div class="in"><h3>Demand is concentrated.</h3>
+<p>Among the 7 groups, one area has recently led sales, and customer count at the main store grew about 20% after the brand refresh.</p>
+<div class="so"><b>So:</b> new campaigns, such as a holiday pre-order, are tested there first.</div></div>
+</div>
+</section>
+
+<section class="sec" id="impl2">
+<div class="n">06</div><h2>Business implications</h2>
+<ul>
+<li>A small business does not need a full ERP; it needs one clean source of orders that fits how it already works.</li>
+<li>Exclusivity can be a design choice: what the public sees (story, quality, Penghu origin) and what members see (weekly prices) are different layers.</li>
+<li>Once orders live in one table, the shop can finally answer questions such as which items repeat, which groups grow, and what to stock before holidays.</li>
+</ul>
+</section>
+
+<section class="sec" id="limits">
+<div class="n">07</div><h2>Limitations</h2>
+<div class="two">
+<div><h4>Data</h4><ul>
+<li>Survey responses are still being collected; no statistical analysis yet.</li>
+<li>The ~20% growth is customer count at one store before and after the refresh, not a controlled test; other factors may contribute.</li></ul></div>
+<div><h4>System</h4><ul>
+<li>Still in rollout; LINE "+1" orders are entered by staff, not captured automatically.</li>
+<li>No real product photos yet, a gap for the website.</li></ul></div>
+</div>
+</section>
+
+<section class="sec" id="deliver">
+<div class="n">08</div><h2>Deliverables</h2>
+<p class="note">The live website, code repository, and admin system are not linked here to protect the business and its customers. Customer and order data are never shown publicly. A walkthrough is available on request.</p>
+<p style="margin-top:14px"><a href="index.html#built">← Back to projects</a></p>
+</section>
+</div>
+<footer>© 2026 Chi-Fang (Eleanora) Wang</footer>
+</body>
+</html>
