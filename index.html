@@ -159,11 +159,11 @@ h1 mark{background:linear-gradient(transparent 60%,var(--gold) 60%);color:inheri
 <div class="blk"><h4>Approach</h4><ul>
 <li>Customer choice modeled with a <b>multinomial logit (MNL)</b> model; purchase quantity linked to choice through a <b>selectivity correction term</b>.</li>
 <li>Compared the baseline correction with <b>four alternatives</b> on domain validity, boundedness, and computational tractability.</li>
-<li>Set it up as an optimization problem and tested it in Python on a small example.</li></ul></div>
+<li>Formulated the problem as a <b>mixed-integer nonlinear program</b>, built in Python with GurobiPy.</li></ul></div>
 <div class="blk"><h4>Reflection</h4><ul>
 <li>A correction term has to be both technically valid and computationally practical before it can guide a decision.</li>
 <li>The open question I took away: does the correction change <em>which</em> products to offer, not just the revenue estimate? That became my rebuild below.</li></ul></div>
-<div class="tags" style="margin-top:16px"><span class="tag">Choice modeling</span><span class="tag">Optimization</span><span class="tag">Python</span><span class="tag y">team project</span></div>
+<div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">GurobiPy</span><span class="tag">MNL</span><span class="tag">MINLP</span><span class="tag y">team project</span></div>
 </div>
 </details>
 
@@ -217,9 +217,12 @@ h1 mark{background:linear-gradient(transparent 60%,var(--gold) 60%);color:inheri
 <div class="body">
 <div class="blk"><h4>Why</h4><ul>
 <li>Some of the course project's correction terms were proposed without full derivation. I am rebuilding them step by step with the course professor's guidance, checking each on small examples before scaling up.</li></ul></div>
+<div class="blk"><h4>What I am doing</h4><ul>
+<li>Re-deriving the selection corrections from the <b>Heckman (1979)</b> and <b>Dubin–McFadden (1984)</b> selection-correction literature, comparing no correction (C0) with two corrected versions (C1, C2).</li>
+<li>Taking the first steps from derivation into optimization modeling, under the course professor's guidance.</li></ul></div>
 <div class="blk"><h4>First result</h4><ul>
 <li>In an illustrative numerical example, adding a selection correction <b>changed the optimal set of products to offer</b>, not just the revenue estimate.</li></ul></div>
-<div class="tags" style="margin-top:16px"><span class="tag">Choice modeling</span><span class="tag">Python</span><span class="tag y">illustrative example</span></div>
+<div class="tags" style="margin-top:16px"><span class="tag">Selection correction</span><span class="tag">Choice modeling</span><span class="tag">Python</span><span class="tag y">illustrative example</span></div>
 
 </div>
 </details>
