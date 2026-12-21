@@ -81,7 +81,7 @@ h1 mark{background:linear-gradient(transparent 60%,var(--gold) 60%);color:inheri
 <div class="stats">
 <div class="stat"><b>IELTS 7.5</b><span>English proficiency</span></div>
 <div class="stat"><b>ISQM 2025</b><span>Co-authored conference paper</span></div>
-<div class="stat"><b>TW · DE · US</b><span>Studied in three countries</span></div>
+<div class="stat"><b>TW · DE · US</b><span>Studied and trained in three countries</span></div>
 <div class="stat"><b>NT$850K+</b><span>Exhibition budget led at SEMICON Taiwan</span></div>
 </div>
 </header>
@@ -103,8 +103,8 @@ h1 mark{background:linear-gradient(transparent 60%,var(--gold) 60%);color:inheri
 <li>Took part in every DMAIC phase, from problem definition to the control plan.</li>
 <li>Project management: ran the timeline of this industry-partnered study with a wire manufacturer, keeping the faculty advisor and the four-person team aligned at each phase.</li>
 <li><b>Define &amp; Measure</b>: led expert interviews and site visits; built the Value Stream Map and SIPOC diagram; helped build the 31-factor risk framework and the two expert questionnaires.</li>
-<li><b>Analyze</b>: computed the fuzzy models, converting expert ratings into triangular fuzzy numbers, running Fuzzy Delphi screening, and building the Fuzzy DEMATEL influence matrices and DANP weights.</li>
-<li><b>Interpret</b>: read the cause-and-effect map to separate root causes from symptoms, then validated the ranking in follow-up manager interviews.</li>
+<li><b>Analyze</b>: organized how the team split and completed the fuzzy-model calculations (triangular fuzzy numbers, Fuzzy Delphi screening, Fuzzy DEMATEL influence matrices, and DANP weights) and kept each step on schedule.</li>
+<li><b>Interpret</b>: read the cause-and-effect map to separate root causes from symptoms, then checked whether the ranking made sense in follow-up interviews with managers.</li>
 <li><b>Improve &amp; Control</b>: applied the TRIZ contradiction matrix to the top risks, proposed the Material Sharing Pool and Supply Chain Control Tower, and drafted KPI targets (proposed, not yet implemented).</li></ul></div>
 <div class="blk"><h4>Approach</h4><ul>
 <li>DMAIC framework with a <b>31-factor risk framework across 8 dimensions</b>.</li>
@@ -159,11 +159,11 @@ h1 mark{background:linear-gradient(transparent 60%,var(--gold) 60%);color:inheri
 <div class="blk"><h4>Approach</h4><ul>
 <li>Customer choice modeled with a <b>multinomial logit (MNL)</b> model; purchase quantity linked to choice through a <b>selectivity correction term</b>.</li>
 <li>Compared the baseline correction with <b>four alternatives</b> on domain validity, boundedness, and computational tractability.</li>
-<li>Formulated the problem as a <b>mixed-integer nonlinear program</b>, built in Python with GurobiPy.</li></ul></div>
+<li>Set it up as an optimization problem and tested it in Python on a small example.</li></ul></div>
 <div class="blk"><h4>Reflection</h4><ul>
 <li>A correction term has to be both technically valid and computationally practical before it can guide a decision.</li>
 <li>The open question I took away: does the correction change <em>which</em> products to offer, not just the revenue estimate? That became my rebuild below.</li></ul></div>
-<div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">GurobiPy</span><span class="tag">MNL</span><span class="tag">MINLP</span><span class="tag y">toy instance</span></div>
+<div class="tags" style="margin-top:16px"><span class="tag">Choice modeling</span><span class="tag">Optimization</span><span class="tag">Python</span><span class="tag y">team project</span></div>
 </div>
 </details>
 
@@ -196,14 +196,15 @@ h1 mark{background:linear-gradient(transparent 60%,var(--gold) 60%);color:inheri
 <span class="k">Answer</span><span class="v1">Price wins</span><span class="v2">Where each platform wins and loses</span>
 </div></div>
 <div class="blk"><h4>What I did</h4><ul>
-<li>Redesigned a cross-platform survey on <b>10 shared service attributes</b>, separating stated importance from perceived performance.</li>
-<li>Added overall satisfaction, membership, and switching questions, plus paired comparisons for people who use both apps.</li>
-<li>Ran <b>IPA</b> to prioritize improvements and <b>multiple regression with LMG</b> to measure each attribute's contribution to satisfaction.</li>
-<li>Checked reliability with <b>bootstrap resampling</b> and clustering robustness checks.</li>
+<li><b>Survey</b>: redesigned a cross-platform survey on <b>10 shared service attributes</b>, separating stated importance from perceived performance, and added satisfaction, membership, and switching questions.</li>
+<li><b>Priorities</b>: used <b>IPA</b> to find attributes customers care about where a platform performs poorly.</li>
+<li><b>Drivers</b>: used <b>multiple regression with LMG</b> to split overall satisfaction into each attribute's share, to check whether what people say matters is what actually moves satisfaction.</li>
+<li><b>Head-to-head</b>: used <b>paired comparisons</b> on people who use both apps, so each person rates both platforms.</li>
+<li><b>Stability</b>: used <b>bootstrap resampling</b> to see whether the driver ranking holds, and the <b>silhouette score</b> to test whether the original three customer segments are really distinct.</li>
 <li>So far the workflow has only been tested on <b>150 synthetic records</b>, not real market data, so it draws no market conclusions yet.</li></ul></div>
 <div class="blk"><h4>Next</h4><ul>
 <li>Collect real responses and rebuild the analysis in Python.</li></ul></div>
-<div class="tags" style="margin-top:16px"><span class="tag">IPA</span><span class="tag">LMG</span><span class="tag">Bootstrap</span><span class="tag">Survey design</span><span class="tag y">synthetic data</span></div>
+<div class="tags" style="margin-top:16px"><span class="tag">IPA</span><span class="tag">LMG</span><span class="tag">Paired tests</span><span class="tag">Bootstrap</span><span class="tag">Survey design</span><span class="tag y">synthetic data</span></div>
 </div>
 </details>
 
@@ -216,27 +217,9 @@ h1 mark{background:linear-gradient(transparent 60%,var(--gold) 60%);color:inheri
 <div class="body">
 <div class="blk"><h4>Why</h4><ul>
 <li>Some of the course project's correction terms were proposed without full derivation. I am rebuilding them step by step with the course professor's guidance, checking each on small examples before scaling up.</li></ul></div>
-<div class="blk"><h4>Step 1 · exact enumeration</h4><ul>
-<li>Built a toy instance (3 products, MNL choice) and computed expected revenue for <b>every possible assortment</b> under three models: no correction (C0), C1 (λ·ln P) and C2.</li>
-<li>C0 and C1 both pick <b>{A}</b> (revenue 12.00 and 12.69); C2 switches the optimum to <b>{A, B}</b> (12.92).</li>
-<li>Insight: how purchase quantity depends on choice can change <em>which products to offer</em>, not just the revenue estimate.</li></ul></div>
-<div class="viz"><h5>Toy instance: revenue of every assortment</h5><p class="cap">π = (4, 3, 2), λ = 0.5, θ = −1. Bold = optimum of each model.</p>
-<div class="cmp" style="grid-template-columns:auto 1fr 1fr 1fr">
-<span class="h">Offer</span><span class="h">C0</span><span class="h">C1</span><span class="h">C2</span>
-<span class="k">{A}</span><span class="v2"><b>12.00</b></span><span class="v2"><b>12.69</b></span><span class="v1">12.00</span>
-<span class="k">{B}</span><span class="v1">4.50</span><span class="v1">5.02</span><span class="v1">4.50</span>
-<span class="k">{C}</span><span class="v1">2.00</span><span class="v1">2.35</span><span class="v1">2.00</span>
-<span class="k">{A,B}</span><span class="v1">11.00</span><span class="v1">12.28</span><span class="v2"><b>12.92</b></span>
-<span class="k">{A,C}</span><span class="v1">9.33</span><span class="v1">10.43</span><span class="v1">10.98</span>
-<span class="k">{B,C}</span><span class="v1">4.33</span><span class="v1">5.25</span><span class="v1">5.71</span>
-<span class="k">{A,B,C}</span><span class="v1">9.25</span><span class="v1">10.81</span><span class="v1">12.02</span>
-</div></div>
-<div class="blk"><h4>Step 2 · optimization formulation</h4><ul>
-<li>Wrote the assortment problem as a mixed-integer model: binary offer decisions <b>Y</b>, MNL constraints written with the no-purchase probability, and a linearization of the bilinear term P<sub>i</sub> = a<sub>i</sub>Y<sub>i</sub>P<sub>0</sub>.</li>
-<li><b>C1</b>: the objective is concave in P, a tractable structure.</li>
-<li><b>C2</b>: the objective depends on the number of offered products m; fixing m splits it into K subproblems.</li>
-<li>Checked the formulations against the enumeration on the toy instance.</li></ul></div>
-<div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">Exact enumeration</span><span class="tag">MINLP</span><span class="tag">LaTeX</span><span class="tag y">toy instance</span></div>
+<div class="blk"><h4>First result</h4><ul>
+<li>In an illustrative numerical example, adding a selection correction <b>changed the optimal set of products to offer</b>, not just the revenue estimate.</li></ul></div>
+<div class="tags" style="margin-top:16px"><span class="tag">Choice modeling</span><span class="tag">Python</span><span class="tag y">illustrative example</span></div>
 
 </div>
 </details>
