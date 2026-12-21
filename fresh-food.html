@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fresh seafood business case study | Chi-Fang (Eleanora) Wang</title>
-<meta name="description" content="Case study: turning a once-a-week, LINE-based fresh seafood shop into a branded website with a lightweight ERP.">
+<meta name="description" content="Case study: deciding which problem to solve first in a once-a-week fresh seafood business, then building the ordering system and data design behind it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -46,6 +46,17 @@
 .dl a{font-family:"JetBrains Mono";font-size:12.5px;text-decoration:none;color:var(--berk);border:1px solid var(--berk);padding:7px 12px;border-radius:8px}
 .dl a:hover{background:var(--berk);color:#fff}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
+.viz{background:var(--bg);border-radius:12px;padding:14px 16px;margin:14px 0}
+.viz h5{margin:0 0 2px;font-family:"Space Grotesk";font-size:15px;color:var(--berk)}
+.viz .cap{margin:0 0 10px;font-size:13px;color:var(--soft)}
+.dt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.dt th{text-align:left;font-family:"JetBrains Mono";font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--sky);font-weight:500;border-bottom:1px solid var(--line);padding:6px 8px}
+.dt td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.dt td:first-child{color:var(--berk);font-weight:500;width:34%}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:760px){.fork{grid-template-columns:1fr}}
+.fork .box.pick{border-top-color:var(--gold)}
+.tag2{display:inline-block;font-family:"JetBrains Mono";font-size:11px;background:var(--gold);color:var(--berk);border-radius:6px;padding:1px 7px;margin-left:6px}
 </style>
 </head>
 <body>
@@ -57,117 +68,111 @@
 <div class="wrap">
 <header class="head">
 <div class="sec-k">Built by me · case study</div>
-<h1>A fresh seafood business: from LINE "+1" to a branded website and lightweight ERP</h1>
-<p class="sub">A small business that sells fish shipped directly from Penghu, open only on Thursdays and run through LINE groups. I rebuilt how the shop presents itself and how it takes orders, without losing the private, word-of-mouth feel that its customers value.</p>
+<h1>A fresh seafood business: deciding which problem to solve first</h1>
+<p class="sub">A small business that sells fish shipped directly from Penghu, open one day a week, with a menu that depends on each week's catch. I had to choose between fixing operations and growing the market first, then build the ordering system and the data behind the next decisions.</p>
 <div class="chips">
-<span class="chip"><b>Role</b> · sole builder</span>
-<span class="chip"><b>Period</b> · Nov 2026 – present</span>
-<span class="chip"><b>Stack</b> · static website · cloud database</span>
-<span class="chip"><b>Status</b> · in rollout</span>
+<span class="chip"><b>Role</b> · rebranding &amp; AI-built ordering system</span>
+<span class="chip"><b>Period</b> · Oct 2026 – present</span>
+<span class="chip"><b>Status</b> · collecting the first wave of data</span>
 </div>
-<div class="toc"><a href="#problem">Business problem</a><a href="#role">My role</a><a href="#method">Methodology</a><a href="#impl">Implementation</a><a href="#insights">Key findings</a><a href="#impl2">Implications</a><a href="#limits">Limitations</a><a href="#deliver">Deliverables</a></div>
+<div class="toc"><a href="#problem">The dilemma</a><a href="#role">My role</a><a href="#did">What I did</a><a href="#insights">Key findings</a><a href="#data">Data design</a><a href="#next">Next analysis</a><a href="#impl2">Implications</a><a href="#limits">Limitations</a></div>
 </header>
 
 <section class="sec" id="problem" style="padding-top:24px">
-<div class="n">01</div><h2>Business problem</h2>
-<p>The shop works on a weekly cycle: the owner goes fishing, posts the catch in LINE, customers reply "+1", orders close Tuesday at 4 pm, and pickup is Thursday from 4 to 9 pm.</p>
-<ul>
-<li><b>Orders were scattered</b> across 7 LINE groups and 2 store locations, then rebuilt by hand into a new spreadsheet every Tuesday, because the columns change with each week's catch.</li>
-<li><b>New members saw nothing</b>: anyone joining a LINE group could not see earlier catch posts, so there was no standing menu to browse.</li>
-<li><b>The shop looked unmanaged</b>: four trading days a month, no website and no consistent brand, even though it sits in an affluent school district.</li>
-<li><b>Growth was capped</b> by how much one person could coordinate in LINE each week.</li>
-</ul>
+<div class="n">01</div><h2>The dilemma: operations first, or market first?</h2>
+<p>The business has loyal buyers, but it is open only one day a week and what it sells depends on what was caught that week, so growth was limited. Orders arrived through chat groups and were retyped into a new spreadsheet every week.</p>
+<div class="fork">
+<div class="box"><b>Fix operations first</b>Move ordering and suppliers onto a digital system. It would cut manual work, but people would have to change how they have always worked.</div>
+<div class="box pick"><b>Grow the market first <span class="tag2">chosen</span></b>A family friend once asked why the store was "still there if it's never open". The shop looked unmanaged from the street.</div>
+</div>
+<p>I compared the two on market size, cost, and what I could actually control, and looked at customer segments, brand, margins, labor cost, and whether promotions would pay off. I decided to start with the customers, then fix operations in a way that would also produce the data for the next decision.</p>
 </section>
 
 <section class="sec" id="role">
 <div class="n">02</div><h2>My role</h2>
+<p>Project owner on my own initiative; the owners had not planned to expand online. I checked each business decision with the owner before building it.</p>
 <ul>
-<li>Took on the shop's brand and e-commerce upgrade on my own initiative; the owners had not planned to expand online.</li>
-<li>Designed the customer survey, the brand direction (deep navy, calligraphic type, quiet and premium), and the information on the website.</li>
-<li>Designed the order data model and the workflow, then built the website and admin system with AI-assisted coding, and deployed them myself.</li>
-<li>Checked each business decision, such as a standing menu or what to show publicly, with the shop owner before building it.</li>
+<li><b>Problem identification</b>: mapped the weekly cycle and found where growth was blocked.</li>
+<li><b>User needs</b>: designed a customer survey on preferences, habits, and where else people buy seafood.</li>
+<li><b>Data structure</b>: designed the data model for items, weekly menus, customers, and orders.</li>
+<li><b>AI-assisted development</b>: built and deployed the website and a lightweight ERP with AI coding tools, directing the design and reviewing the output.</li>
+<li><b>Pre-launch testing</b>: tested ordering, settlement, and access control before going live.</li>
 </ul>
 </section>
 
-<section class="sec" id="method">
-<div class="n">03</div><h2>Methodology</h2>
-<p>I treated it as a process redesign first and a website second.</p>
+<section class="sec" id="did">
+<div class="n">03</div><h2>What I did</h2>
 <div class="flow">
-<div class="step"><span class="k">1 · observe</span><b>Map the weekly cycle</b>catch post → +1 → Tuesday sheet → Thursday pickup</div>
-<div class="step"><span class="k">2 · listen</span><b>Customer survey</b>preferences, purchase habits, channel use</div>
-<div class="step"><span class="k">3 · structure</span><b>Data model</b>items, weekly menus, customers, orders, groups</div>
-<div class="step"><span class="k">4 · build</span><b>Site + ERP</b>one order pipeline for web and LINE</div>
+<div class="step"><span class="k">1 · market</span><b>Reposition</b>a premium weekly seafood experience; storefront and menu redesigned</div>
+<div class="step"><span class="k">2 · product</span><b>Split the menu</b>variable catch vs. always-available prepared goods</div>
+<div class="step"><span class="k">3 · operations</span><b>One order system</b>web and chat orders in one list; menus stored as data</div>
+<div class="step"><span class="k">4 · data</span><b>Holiday pre-order</b>the first campaign that records structured data</div>
 </div>
 <ul>
-<li>Separated what changes weekly (the catch) from what stays (prepared goods such as fish paste, seaweed, cuttlefish balls, and sausages), so the menu could be partly standing.</li>
-<li>Defined each weekly menu as data rather than as new spreadsheet columns, so a changing catch no longer breaks the order sheet.</li>
-<li>Kept the steps that already worked, such as pickup on Thursday and the paper sign-off, instead of digitizing everything.</li>
-</ul>
-</section>
-
-<section class="sec" id="impl">
-<div class="n">04</div><h2>Implementation</h2>
-<div class="arch">
-<div class="box"><b>Customer website</b>Catch &amp; standing menu, pre-order form, order lookup</div>
-<div class="ar">→</div>
-<div class="box"><b>Database</b>Items, weekly menus, customers, orders</div>
-<div class="ar">←</div>
-<div class="box"><b>Admin (ERP)</b>Weekly menu, LINE +1 entry, settlement, Excel export</div>
-</div>
-<ul>
-<li><b>Front end</b>: a static website, so hosting is free and updates are a file upload.</li>
-<li><b>Order merge</b>: web orders and LINE "+1" orders entered by staff land in the same list, so Tuesday settlement is one list instead of seven.</li>
-<li><b>Color coding</b> by LINE group and store, so pickup can be sorted at a glance.</li>
-<li><b>Export</b> to Excel for the printed pickup sheet that customers sign on site.</li>
-<li><b>Holiday pre-orders</b> run as a separate, seasonal order flow.</li>
+<li>Showed products in different cooking scenarios instead of a plain price list. <b>Customer traffic at the main store rose about 20%</b> after the refresh.</li>
+<li>Built online ordering and a lightweight ERP, so the weekly sheet no longer has to be rebuilt by hand and settlement is one list.</li>
+<li>Kept what already worked, such as Thursday pickup and the paper sign-off sheet.</li>
 </ul>
 </section>
 
 <section class="sec" id="insights">
-<div class="n">05</div><h2>Key findings</h2>
+<div class="n">04</div><h2>Key findings</h2>
 <div class="ins">
-<div class="in"><h3>The bottleneck was coordination, not demand.</h3>
-<p>Customers were already ordering; the limit was how many LINE threads one person could reconcile by Tuesday afternoon.</p>
-<div class="so"><b>So:</b> the first priority was one order table, before any marketing.</div></div>
-<div class="in"><h3>Transparency has a cost for a small seller.</h3>
-<p>Posting each week's catch and prices on a public website would let competitors copy them.</p>
-<div class="so"><b>So:</b> the site is moving to a members-only menu, where weekly items and prices are visible only to LINE group members, while the brand story stays public.</div></div>
-<div class="in"><h3>A standing menu stabilizes a variable supply.</h3>
-<p>The catch changes every week, but prepared goods do not. Putting them on a permanent menu gives new members something to order right away.</p>
-<div class="so"><b>So:</b> standing items became a fixed section of the site, separate from the weekly catch.</div></div>
-<div class="in"><h3>Not every step should be digitized.</h3>
-<p>A printed sign-off sheet is faster at a busy Thursday pickup than a screen, and customers already trust it.</p>
-<div class="so"><b>So:</b> the system exports to Excel, and pickup stays on paper.</div></div>
-<div class="in"><h3>Demand is concentrated.</h3>
-<p>Among the 7 groups, one area has recently led sales, and customer count at the main store grew about 20% after the brand refresh.</p>
-<div class="so"><b>So:</b> new campaigns, such as a holiday pre-order, are tested there first.</div></div>
+<div class="in"><h3>Growth was limited by demand and by coordination.</h3>
+<p>The customer base was small, conversion and repeat buying were low, and every order was handled by hand, which capped how many the shop could take.</p>
+<div class="so"><b>So:</b> win attention first, then make ordering easy enough to scale.</div></div>
+<div class="in"><h3>Certainty builds trust.</h3>
+<p>In a business where each week's catch is uncertain, customers are less sure what they will get. Prepared goods were the one stable part, but they had never been organized as such.</p>
+<div class="so"><b>So:</b> they became a standing menu that is always there to order and pick up on Thursday, and a consistent set of items whose orders can be compared week to week.</div></div>
+<div class="in"><h3>Uncertainty is both a weakness and a strength.</h3>
+<p>A changing supply makes the shop less predictable, but it also lets it adjust to what each family wants, while most local competitors sell a long list of fixed prepared items.</p>
+<div class="so"><b>So:</b> position on freshness and tailoring for families, not on breadth.</div></div>
+<div class="in"><h3>More transparency, more trust.</h3>
+<p>From the street the shop looked closed, and newcomers had little to see before they bought.</p>
+<div class="so"><b>So:</b> make it clear what is always available and how ordering works, so first-time buyers know what to expect.</div></div>
 </div>
 </section>
 
-<section class="sec" id="impl2">
-<div class="n">06</div><h2>Business implications</h2>
+<section class="sec" id="data">
+<div class="n">05</div><h2>Data design: start from the decision</h2>
+<p>I did not collect everything. I listed the decisions the shop needs to make and worked backward to the smallest set of data that answers each one. The holiday pre-order is the first campaign running on this design, and its data is what I am collecting now.</p>
+<table class="dt">
+<tr><th>Decision</th><th>Data recorded</th></tr>
+<tr><td>Which channels bring buyers?</td><td>where each visit came from (group link, social media, in-store QR code, direct), and the orders and revenue from each</td></tr>
+<tr><td>Where do visitors drop off?</td><td>each step: visit → view an item → add to cart → start checkout → order</td></tr>
+<tr><td>What sells, and what sells together?</td><td>item-level quantities in every order, so items bought together can be found</td></tr>
+<tr><td>Who buys, and from where?</td><td>customer area, first source, and other places they buy seafood (with consent)</td></tr>
+<tr><td>How to plan fulfillment?</td><td>pickup or delivery, preferred date, and payment status</td></tr>
+</table>
+</section>
+
+<section class="sec" id="next">
+<div class="n">06</div><h2>Next: analysis and the next campaign</h2>
 <ul>
-<li>A small business does not need a full ERP; it needs one clean source of orders that fits how it already works.</li>
-<li>Exclusivity can be a design choice: what the public sees (story, quality, Penghu origin) and what members see (weekly prices) are different layers.</li>
-<li>Once orders live in one table, the shop can finally answer questions such as which items repeat, which groups grow, and what to stock before holidays.</li>
+<li><b>Channel analysis</b>: visits, conversion rate, and revenue by source, to decide where to spend effort.</li>
+<li><b>Sales analysis</b>: best sellers, items bought together, and repeat customers, to plan bundles, cross-selling, and stock.</li>
+<li><b>Dashboard</b>: a simple dashboard the owner can read every week.</li>
+<li><b>Next campaign</b>: designed from these results instead of from guesswork.</li>
+</ul>
+</section>
+
+<section class="sec" id="impl2">
+<div class="n">07</div><h2>Business implications</h2>
+<ul>
+<li>Digital transformation is not about digitizing everything; it is about knowing which business problem to solve first.</li>
+<li>In a business with uncertain supply, a small stable product line is a trust asset, and also the cleanest baseline for data.</li>
+<li>A small business does not need a full ERP; it needs one clean source of orders that fits how it already works, designed around the decisions it has to make.</li>
 </ul>
 </section>
 
 <section class="sec" id="limits">
-<div class="n">07</div><h2>Limitations</h2>
-<div class="two">
-<div><h4>Data</h4><ul>
-<li>Survey responses are still being collected; no statistical analysis yet.</li>
-<li>The ~20% growth is customer count at one store before and after the refresh, not a controlled test; other factors may contribute.</li></ul></div>
-<div><h4>System</h4><ul>
-<li>Still in rollout; LINE "+1" orders are entered by staff, not captured automatically.</li>
-<li>No real product photos yet, a gap for the website.</li></ul></div>
-</div>
-</section>
-
-<section class="sec" id="deliver">
-<div class="n">08</div><h2>Deliverables</h2>
-<p class="note">The live website, code repository, and admin system are not linked here to protect the business and its customers. Customer and order data are never shown publicly. A walkthrough is available on request.</p>
+<div class="n">08</div><h2>Limitations</h2>
+<ul>
+<li>The ~20% rise is customer traffic at one store before and after the refresh, not a controlled test; other factors may contribute.</li>
+<li>The first wave of data is from a single holiday campaign, so early results may not generalize to regular weeks.</li>
+<li>Chat-group orders are still entered by staff, not captured automatically.</li>
+</ul>
+<p class="note">The live website, code, and admin system are not linked here to protect the business and its customers. Customer and order data are never shown publicly. A walkthrough is available on request.</p>
 <p style="margin-top:14px"><a href="index.html#built">← Back to projects</a></p>
 </section>
 </div>
